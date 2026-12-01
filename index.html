@@ -116,6 +116,67 @@
     </script>
   </head>
   <body class="min-h-screen">
+    <!-- NAVIGATION: sticky; mobil als Popover von rechts -->
+    <header class="sticky top-0 z-50 border-b border-linie bg-papier">
+      <nav
+        aria-label="Hauptnavigation"
+        class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-3 sm:px-8"
+      >
+        <a href="#top" class="text-lg font-bold tracking-tight">
+          cb<span class="text-wald">.</span>codes
+        </a>
+
+        <!-- Desktop -->
+        <ul class="hidden items-center gap-6 text-sm font-semibold md:flex">
+          <li><a href="#top" class="text-schiefer hover:text-wald">Home</a></li>
+          <li><a href="#service" class="text-schiefer hover:text-wald">Leistungen</a></li>
+          <li><a href="#projekte" class="text-schiefer hover:text-wald">Projekte</a></li>
+          <li><a href="#pricing" class="text-schiefer hover:text-wald">Pakete</a></li>
+          <li><a href="#contact" class="btn-primary px-4 py-2 text-sm">Kontakt</a></li>
+        </ul>
+
+        <!-- Mobil: Button öffnet das Popover -->
+        <button
+          type="button"
+          popovertarget="menu-mobil"
+          aria-label="Menü öffnen"
+          class="inline-flex size-10 items-center justify-center rounded text-tinte hover:text-wald md:hidden"
+        >
+          <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+
+        <div
+          id="menu-mobil"
+          popover
+          class="nav-panel fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-4/5 max-w-sm border-0 border-l border-linie bg-papier p-6 text-tinte"
+        >
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-semibold text-schiefer">Menü</span>
+            <button
+              type="button"
+              popovertarget="menu-mobil"
+              popovertargetaction="hide"
+              aria-label="Menü schließen"
+              class="inline-flex size-10 items-center justify-center rounded hover:text-wald"
+            >
+              <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          </div>
+          <ul class="mt-6 divide-y divide-linie text-lg font-semibold">
+            <li><a href="#top" class="block py-4 hover:text-wald">Home</a></li>
+            <li><a href="#service" class="block py-4 hover:text-wald">Leistungen</a></li>
+            <li><a href="#projekte" class="block py-4 hover:text-wald">Projekte</a></li>
+            <li><a href="#pricing" class="block py-4 hover:text-wald">Pakete</a></li>
+          </ul>
+          <a href="#contact" class="btn-primary mt-6 w-full">Kontakt</a>
+        </div>
+      </nav>
+    </header>
+
     <main>
       <!-- HERO SECTION: Textur über die volle Breite, Inhalt im Raster -->
       <div class="hero-textur">
@@ -138,7 +199,7 @@
 
             <div class="mt-8 flex flex-col gap-3 sm:flex-row">
               <a href="#contact" class="btn-primary">Projekt anfragen</a>
-              <a href="#pricing" class="btn-secondary">Preise ansehen</a>
+              <a href="#pricing" class="btn-secondary">Pakete ansehen</a>
             </div>
           </div>
 
@@ -382,7 +443,7 @@
         <!-- PRICING SECTION -->
         <section id="pricing" class="border-t border-linie py-16">
           <h2 class="text-3xl font-semibold tracking-tight sm:text-4xl">
-            Preise
+            Pakete
           </h2>
 
           <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -577,5 +638,6 @@
         </nav>
       </div>
     </footer>
+    <script type="module" src="src/nav.js"></script>
   </body>
 </html>
