@@ -36,20 +36,66 @@
     <link rel="stylesheet" href="src/style.css" />
   </head>
   <body>
-    <!-- NAVIGATION -->
-    <nav
-      class="sticky top-0 z-50 border-b border-linie bg-papier"
-      aria-label="Seiten-Navigation"
-    >
-      <div class="mx-auto max-w-5xl px-5 py-3 sm:px-8">
-        <a
-          href="index.html"
-          class="inline-block py-2 text-sm font-semibold text-schiefer hover:text-wald"
-        >
-          ← Zurück zur Startseite
+    <!-- NAVIGATION: sticky; mobil als Popover von rechts -->
+    <header class="sticky top-0 z-50 border-b border-linie bg-papier">
+      <nav
+        aria-label="Hauptnavigation"
+        class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-3 sm:px-8"
+      >
+        <a href="index.html" class="text-lg font-bold tracking-tight">
+          cb<span class="text-wald">.</span>codes
         </a>
-      </div>
-    </nav>
+
+        <!-- Desktop -->
+        <ul class="hidden items-center gap-6 text-sm font-semibold md:flex">
+          <li><a href="index.html" class="text-schiefer hover:text-wald">Home</a></li>
+          <li><a href="index.html#service" class="text-schiefer hover:text-wald">Leistungen</a></li>
+          <li><a href="index.html#projekte" class="text-schiefer hover:text-wald">Projekte</a></li>
+          <li><a href="index.html#pricing" class="text-schiefer hover:text-wald">Pakete</a></li>
+          <li><a href="index.html#contact" class="btn-primary px-4 py-2 text-sm">Kontakt</a></li>
+        </ul>
+
+        <!-- Mobil: Button öffnet das Popover -->
+        <button
+          type="button"
+          popovertarget="menu-mobil"
+          aria-label="Menü öffnen"
+          class="inline-flex size-9 items-center justify-center rounded text-tinte hover:text-wald md:hidden"
+        >
+          <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+
+        <div
+          id="menu-mobil"
+          popover
+          class="nav-panel fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-4/5 max-w-sm border-0 border-l border-linie bg-papier p-6 text-tinte"
+        >
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-semibold text-schiefer">Menü</span>
+            <button
+              type="button"
+              popovertarget="menu-mobil"
+              popovertargetaction="hide"
+              aria-label="Menü schließen"
+              class="inline-flex size-10 items-center justify-center rounded hover:text-wald"
+            >
+              <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          </div>
+          <ul class="mt-6 divide-y divide-linie text-lg font-semibold">
+            <li><a href="index.html" class="block py-4 hover:text-wald">Home</a></li>
+            <li><a href="index.html#service" class="block py-4 hover:text-wald">Leistungen</a></li>
+            <li><a href="index.html#projekte" class="block py-4 hover:text-wald">Projekte</a></li>
+            <li><a href="index.html#pricing" class="block py-4 hover:text-wald">Pakete</a></li>
+          </ul>
+          <a href="index.html#contact" class="btn-primary mt-6 w-full">Kontakt</a>
+        </div>
+      </nav>
+    </header>
 
     <main class="mx-auto max-w-5xl px-5 sm:px-8">
       <!-- IMPRESSUM -->
@@ -256,5 +302,6 @@
         </nav>
       </div>
     </footer>
+    <script type="module" src="src/nav.js"></script>
   </body>
 </html>
